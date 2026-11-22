@@ -12,10 +12,15 @@ export async function handleContactPost(rawBody) {
   try {
     const id = await saveContactMessage(validated.data);
     const notify = await sendContactNotification(validated.data);
-    if (!notify.ok && !notify.skipped) {
-      console.error("contact_notify_error", notify.error);
+    if (notify.ok) {
+      console.log(
+        "contact_notify_ok",
+        notify.resendId ? `resend_id=${notify.resendId}` : "",
+      );
     } else if (notify.skipped) {
       console.warn("contact_notify_skipped", notify.reason);
+    } else {
+      console.error("contact_notify_error", notify.error);
     }
 
     return { status: 201, json: { ok: true, id } };

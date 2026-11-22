@@ -39,7 +39,18 @@
     "pillarBalance": "Баланс",
     "pillarBalanceHint": "ритм и гармония",
     "pillarConfidence": "Уверенность",
-    "pillarConfidenceHint": "опора и доверие к себе"
+    "pillarConfidenceHint": "опора и доверие к себе",
+    "manageCookies": "Управление cookies"
+  },
+  "cookieBanner": {
+    "dialogAria": "Настройки cookies",
+    "message": "Мы используем cookies для выбора языка и, если вы согласны, для календаря записи на сайте.",
+    "learnMore": "Подробнее",
+    "acceptAll": "Принять все",
+    "rejectAll": "Отклонить все",
+    "bookingOptIn": "Календарь записи на сайте (Calendly)",
+    "save": "Сохранить",
+    "close": "Закрыть"
   },
   "rdv": {
     "cta": "Записаться на консультацию",

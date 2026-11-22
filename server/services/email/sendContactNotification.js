@@ -48,70 +48,58 @@ function buildEmailContent(data) {
   };
 }
 
+/** Expéditeur Resend : CONTACT_NOTIFY_FROM ou "Nom <email>" si CONTACT_NOTIFY_FROM_NAME est défini */
+function resolveResendFrom() {
+  const email = process.env.CONTACT_NOTIFY_FROM?.trim();
+  if (!email) return null;
+
+  const name = process.env.CONTACT_NOTIFY_FROM_NAME?.trim();
+  if (!name) return email;
+
+  return `${name} <${email}>`;
+}
+
 async function sendViaResend({ from, to, content }) {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   if (!apiKey) {
     return { ok: false, skipped: true, reason: "missing_resend_api_key" };
   }
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from,
-      to: [to],
-      subject: content.subject,
-      text: content.text,
-      html: content.html,
-      reply_to: content.replyTo,
-    }),
-  });
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from,
+        to: [to],
+        subject: content.subject,
+        text: content.text,
+        html: content.html,
+        reply_to: content.replyTo,
+      }),
+    });
 
-  if (!res.ok) {
-    const body = await res.text();
-    return { ok: false, error: `resend_${res.status}: ${body.slice(0, 200)}` };
+    if (!res.ok) {
+      const body = await res.text();
+      return { ok: false, error: `resend_${res.status}: ${body.slice(0, 200)}` };
+    }
+
+    let resendId;
+    try {
+      const payload = await res.json();
+      resendId = payload?.id;
+    } catch {
+      resendId = undefined;
+    }
+
+    return { ok: true, resendId };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    return { ok: false, error: `resend_fetch: ${message}` };
   }
-
-  return { ok: true };
-}
-
-/** Brevo (Sendinblue) transactional SMTP API — optional if RESEND is not used */
-async function sendViaBrevo({ to, content }) {
-  const apiKey = process.env.BREVO_API_KEY?.trim();
-  const fromEmail = process.env.CONTACT_NOTIFY_FROM?.trim();
-  const fromName =
-    process.env.CONTACT_NOTIFY_FROM_NAME?.trim() || "Alicia Coach — contact";
-
-  if (!apiKey || !fromEmail) {
-    return { ok: false, skipped: true, reason: "missing_brevo_config" };
-  }
-
-  const res = await fetch("https://api.brevo.com/v3/smtp/email", {
-    method: "POST",
-    headers: {
-      "api-key": apiKey,
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify({
-      sender: { name: fromName, email: fromEmail },
-      to: [{ email: to }],
-      replyTo: { email: content.replyTo },
-      subject: content.subject,
-      textContent: content.text,
-      htmlContent: content.html,
-    }),
-  });
-
-  if (!res.ok) {
-    const body = await res.text();
-    return { ok: false, error: `brevo_${res.status}: ${body.slice(0, 200)}` };
-  }
-
-  return { ok: true };
 }
 
 export async function sendContactNotification(data) {
@@ -120,19 +108,11 @@ export async function sendContactNotification(data) {
     return { ok: false, skipped: true, reason: "missing_contact_notify_to" };
   }
 
-  const from = process.env.CONTACT_NOTIFY_FROM?.trim();
-  const provider = (process.env.CONTACT_EMAIL_PROVIDER ?? "resend")
-    .trim()
-    .toLowerCase();
-  const content = buildEmailContent(data);
-
-  if (provider === "brevo") {
-    return sendViaBrevo({ to, content });
-  }
-
+  const from = resolveResendFrom();
   if (!from) {
     return { ok: false, skipped: true, reason: "missing_contact_notify_from" };
   }
 
+  const content = buildEmailContent(data);
   return sendViaResend({ from, to, content });
 }

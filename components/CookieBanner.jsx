@@ -3,16 +3,18 @@
 import { useCookieConsent } from "./CookieConsentProvider";
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import "../src/styles/cookie-banner.css";
 
 function CookiePrefsPanel({ initialBooking, onSave, onClose }) {
+  const { t } = useTranslation();
   const [bookingChecked, setBookingChecked] = useState(initialBooking);
 
   return (
     <>
       <p className="cookie-banner__text">
-        <strong>Gérer mes cookies</strong>
+        <strong>{t("footer.manageCookies")}</strong>
       </p>
       <label className="cookie-banner__label">
         <input
@@ -20,7 +22,7 @@ function CookiePrefsPanel({ initialBooking, onSave, onClose }) {
           checked={bookingChecked}
           onChange={(e) => setBookingChecked(e.target.checked)}
         />
-        Calendrier de réservation sur le site (Calendly)
+        {t("cookieBanner.bookingOptIn")}
       </label>
       <div className="cookie-banner__actions">
         <button
@@ -28,14 +30,14 @@ function CookiePrefsPanel({ initialBooking, onSave, onClose }) {
           className="btn-rdv"
           onClick={() => onSave(bookingChecked)}
         >
-          Enregistrer
+          {t("cookieBanner.save")}
         </button>
         <button
           type="button"
           className="cookie-banner__btn-reject"
           onClick={onClose}
         >
-          Fermer
+          {t("cookieBanner.close")}
         </button>
       </div>
     </>
@@ -43,6 +45,7 @@ function CookiePrefsPanel({ initialBooking, onSave, onClose }) {
 }
 
 export default function CookieBanner() {
+  const { t } = useTranslation();
   const {
     needsBanner,
     prefsOpen,
@@ -58,7 +61,11 @@ export default function CookieBanner() {
   }
 
   return (
-    <div className="cookie-banner" role="dialog" aria-label="Cookies">
+    <div
+      className="cookie-banner"
+      role="dialog"
+      aria-label={t("cookieBanner.dialogAria")}
+    >
       <div className="cookie-banner__inner">
         <span className="cookie-banner__icon" aria-hidden="true">
           <i className="fa-solid fa-cookie-bite" />
@@ -74,20 +81,21 @@ export default function CookieBanner() {
           ) : (
             <>
               <p className="cookie-banner__text">
-                Nous utilisons des cookies pour la langue et, si vous
-                l’acceptez, le calendrier de réservation sur le site.{" "}
-                <Link to="/politique-cookies">En savoir plus</Link>
+                {t("cookieBanner.message")}{" "}
+                <Link to="/politique-cookies">
+                  {t("cookieBanner.learnMore")}
+                </Link>
               </p>
               <div className="cookie-banner__actions">
                 <button type="button" className="btn-rdv" onClick={acceptAll}>
-                  Tout accepter
+                  {t("cookieBanner.acceptAll")}
                 </button>
                 <button
                   type="button"
                   className="cookie-banner__btn-reject"
                   onClick={rejectAll}
                 >
-                  Tout refuser
+                  {t("cookieBanner.rejectAll")}
                 </button>
               </div>
             </>

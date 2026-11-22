@@ -1,45 +1,28 @@
 /* eslint-env node */
 import "dotenv/config";
+
+// Même contournement TLS qu’Atlas en local (Avast / proxy) — permet l’appel HTTPS Resend
+if (process.env.MONGODB_TLS_INSECURE === "true") {
+  process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
+}
+
 import express from "express";
-import { validateContactPayload } from "./services/contact/validateContact.js";
-import { getDbName, getMongoClient } from "./services/mongo/mongoClient.js";
+import { handleContactPost } from "./services/contact/handleContactPost.js";
 import { createCheckoutSession } from "./services/stripe/createCheckoutSession.js";
 import { handleTestimonialGet } from "./services/testimonials/handleTestimonialGet.js";
 import { handleTestimonialPost } from "./services/testimonials/handleTestimonialPost.js";
+
 const PORT = Number(process.env.CONTACT_API_PORT) || 3001;
-const COLLECTION = "contact_messages";
 
 const app = express();
 app.use(express.json({ limit: "32kb" }));
 
 // Contact
-
 //------------------------------------------------------------------------------
+
 app.post("/api/contact", async (req, res) => {
-  const validated = validateContactPayload(req.body);
-  if (!validated.ok) {
-    res.status(400).json({ ok: false, error: validated.error });
-    return;
-  }
-
-  try {
-    const client = await getMongoClient();
-    const doc = {
-      ...validated.data,
-      source: "contact_form",
-      createdAt: new Date(),
-    };
-
-    const result = await client
-      .db(getDbName())
-      .collection(COLLECTION)
-      .insertOne(doc);
-
-    res.status(201).json({ ok: true, id: result.insertedId.toString() });
-  } catch (err) {
-    console.error("contact_insert_error", err.message);
-    res.status(500).json({ ok: false, error: "server_error" });
-  }
+  const result = await handleContactPost(req.body);
+  res.status(result.status).json(result.json);
 });
 
 app.post("/api/checkout", async (req, res) => {

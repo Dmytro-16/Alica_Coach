@@ -39,7 +39,18 @@
     "pillarBalance": "Balance",
     "pillarBalanceHint": "rhythm & harmony",
     "pillarConfidence": "Confidence",
-    "pillarConfidenceHint": "grounding & self-trust"
+    "pillarConfidenceHint": "grounding & self-trust",
+    "manageCookies": "Manage cookies"
+  },
+  "cookieBanner": {
+    "dialogAria": "Cookie preferences",
+    "message": "We use cookies for your language choice and, if you accept, the on-site booking calendar.",
+    "learnMore": "Learn more",
+    "acceptAll": "Accept all",
+    "rejectAll": "Reject all",
+    "bookingOptIn": "On-site booking calendar (Calendly)",
+    "save": "Save",
+    "close": "Close"
   },
   "rdv": {
     "cta": "Book an appointment",

@@ -541,6 +541,11 @@
   color: var(--color-principal, #242321);
 }
 
+.home-approach-pillar-media {
+  position: relative;
+  width: 100%;
+}
+
 .home-approach-pillar-video {
   display: block;
   width: 100%;
@@ -549,15 +554,26 @@
   background-color: #0d0d0c;
 }
 
+.home-approach-pillar-icon {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
+}
+
+.home-approach-pillar-icon i {
+  font-size: 1.35rem;
+  color: var(--color-boutons, #b89558);
+}
+
 .home-approach-pillar-title {
   display: block;
   padding: 0.85rem 0.65rem 0.25rem;
   text-align: center;
-}
-
-.home-approach-pillar i {
-  font-size: 1.25rem;
-  color: var(--color-boutons, #b89558);
 }
 
 .home-approach-pillar-hint {

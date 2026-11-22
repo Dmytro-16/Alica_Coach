@@ -42,6 +42,16 @@
     "pillarConfidenceHint": "ancrage & assurance",
     "manageCookies": "Gérer mes cookies"
   },
+  "cookieBanner": {
+    "dialogAria": "Choix concernant les cookies",
+    "message": "Nous utilisons des cookies pour la langue et, si vous l'acceptez, le calendrier de réservation sur le site.",
+    "learnMore": "En savoir plus",
+    "acceptAll": "Tout accepter",
+    "rejectAll": "Tout refuser",
+    "bookingOptIn": "Calendrier de réservation sur le site (Calendly)",
+    "save": "Enregistrer",
+    "close": "Fermer"
+  },
   "rdv": {
     "cta": "Prendre rendez-vous",
     "ctaShort": "RDV",

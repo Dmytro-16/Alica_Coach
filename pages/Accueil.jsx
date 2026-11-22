@@ -208,16 +208,24 @@ export default function Accueil() {
             <ul className="home-approach-pillars">
             {HOME_APPROACH_VIDEOS.map((pillar) => (
               <li key={pillar.labelKey} className="home-approach-pillar">
-                <video
-                  className="home-approach-pillar-video"
-                  src={pillar.videoSrc}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="auto"
-                  aria-label={t(pillar.labelKey)}
-                />
+                <div className="home-approach-pillar-media">
+                  <video
+                    className="home-approach-pillar-video"
+                    src={pillar.videoSrc}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="auto"
+                    aria-label={t(pillar.labelKey)}
+                  />
+                  <span
+                    className="home-approach-pillar-icon"
+                    aria-hidden="true"
+                  >
+                    <i className={`fa-solid ${pillar.icon}`} />
+                  </span>
+                </div>
                 <span className="home-approach-pillar-title">
                   {t(pillar.labelKey)}
                 </span>
