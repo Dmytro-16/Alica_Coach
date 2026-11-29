@@ -15,6 +15,9 @@ function wantsFromRdv(body) {
 }
 
 export async function createCheckoutSession(req, body) {
+  if (!wantsFromRdv(body)) {
+    return { status: 403, json: { ok: false, error: "rdv_required" } };
+  }
   const offer = String(body?.offer ?? "").trim();
   const resolved = resolvePriceId(offer);
   if (!resolved.ok) {

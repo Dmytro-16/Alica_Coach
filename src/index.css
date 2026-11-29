@@ -721,7 +721,6 @@ button.footer-link--button {
     align-items: flex-start;
     align-self: center;
     overflow: visible;
-    /* border: solid 2px var(--color-accent, #050505); */
   }
 
   /* 3 lignes COACH masquées en nav mobile (siGnature.jsx inchangé) */

@@ -18,7 +18,6 @@
   "common": {
     "contactMe": "Contact me",
     "backHome": "Back to home",
-    "seePaymentPage": "Payment",
     "seePrivacyPage": "Privacy policy"
   },
   "footer": {
@@ -31,14 +30,13 @@
     "mediation": "Mediation",
     "testimonials": "Testimonials",
     "faq": "FAQ",
-    "payment": "Payment",
-    "pillarBody": "Body",
+
     "pillarBodyHint": "movement & energy",
-    "pillarMind": "Mind",
+
     "pillarMindHint": "clarity & presence",
-    "pillarBalance": "Balance",
+
     "pillarBalanceHint": "rhythm & harmony",
-    "pillarConfidence": "Confidence",
+
     "pillarConfidenceHint": "grounding & self-trust",
     "manageCookies": "Manage cookies"
   },
@@ -258,7 +256,7 @@
       "controllerTitle": "Data controller",
       "controllerText": "Alicia Semenchuk —",
       "dataTitle": "Data collected",
-      "dataText": "Contact form (name, email, phone, message); booking (Calendly); testimonials form (Tally); [cookies — when banner is in place].",
+      "dataText": "Contact form (name, email, phone, message); booking (Calendly); testimonials form on the site (/temoignages/submit); cookies (consent banner).",
       "purposeTitle": "Purposes",
       "purposeText": "Respond to requests; manage appointments; publish testimonials with consent.",
       "legalTitle": "Legal basis / retention",
@@ -266,7 +264,7 @@
       "rightsTitle": "Your rights (GDPR)",
       "rightsText": "Access, rectification, erasure, objection —",
       "processorsTitle": "Processors",
-      "processorsText": "Calendly, Tally, [host], [Stripe — if online payment later]."
+      "processorsText": "Calendly (booking), Stripe (payments), Resend (contact notifications), site host (e.g. Vercel)."
     },
     "cgvB2c": {
       "title": "Terms of sale — Consumers"
@@ -303,8 +301,9 @@
       "p3Prefix": "Questions:"
     },
     "notFound": {
+      "eyebrow": "Oops",
       "title": "Page not found",
-      "text": "This page does not exist or has been moved."
+      "text": "This page does not exist or has been moved. Head back home or continue exploring the site."
     }
   }
 }

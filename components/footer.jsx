@@ -68,10 +68,6 @@ export default function Footer() {
           >
             {t("footer.manageCookies")}
           </button>
-          <FooterSep />
-          <Link to="/paiement" className="footer-link">
-            {t("footer.payment")}
-          </Link>
         </p>
       </div>
       <FooterRight />

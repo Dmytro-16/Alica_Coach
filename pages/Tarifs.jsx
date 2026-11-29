@@ -48,18 +48,10 @@ function PricingCardActions({ type, t }) {
     );
   }
 
-  const payLabel =
-    type === "pack"
-      ? t("pages.pricing.ctaPayPack")
-      : t("pages.pricing.ctaPay");
-
   return (
     <div className="pricing-card-actions">
       <Link to="/rdv" className="btn-rdv pricing-btn">
         {t("pages.pricing.ctaBook")}
-      </Link>
-      <Link to="/paiement" className="pricing-btn pricing-btn--secondary">
-        {payLabel}
       </Link>
     </div>
   );

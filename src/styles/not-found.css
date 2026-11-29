@@ -1,0 +1,109 @@
+/* Page 404 — alignée charte Alicia Coach */
+
+.not-found-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: min(32rem, calc(100dvh - var(--scroll-padding-nav, 5rem) - 12rem));
+  max-width: 36rem;
+  text-align: center;
+}
+
+.not-found-page h1 {
+  margin: 0 0 0.85rem;
+}
+
+.not-found-card {
+  width: 100%;
+  margin: 0;
+  padding: 2.25rem 1.5rem 2rem;
+  background-color: var(--color-secondaire, #e8ddcc);
+  border: 1px solid rgb(184 149 88 / 0.22);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgb(36 35 33 / 0.06);
+}
+
+.not-found-eyebrow {
+  display: inline-block;
+  margin: 0 0 0.65rem;
+  padding-bottom: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7a6332;
+  border-bottom: 2px solid var(--color-boutons, #b89558);
+}
+
+.not-found-code {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-titres, "Cormorant Garamond", serif);
+  font-size: clamp(3.5rem, 12vw, 4.75rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-boutons, #b89558);
+  opacity: 0.92;
+}
+
+.not-found-text {
+  margin: 0 auto 1.5rem;
+  max-width: 28rem;
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.not-found-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: min(100%, 14rem);
+  padding: 0.65rem 1.25rem;
+  border-radius: 30px;
+  background-color: var(--color-boutons, #b89558);
+  color: var(--color-fond, #f8f5ef);
+  font-size: var(--nav-font-size, 12px);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: none;
+}
+
+.not-found-cta:hover {
+  background-color: var(--color-accent-clair, #d5bd91);
+  color: var(--color-principal, #242321);
+}
+
+.not-found-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem 1.25rem;
+  font-size: 0.9rem;
+}
+
+.not-found-secondary a {
+  color: var(--color-principal, #242321);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid rgb(184 149 88 / 0.45);
+}
+
+.not-found-secondary a:hover {
+  color: var(--color-boutons, #b89558);
+  border-bottom-color: var(--color-boutons, #b89558);
+}
+
+@media (max-width: 600px) {
+  .not-found-card {
+    padding: 1.75rem 1.15rem 1.65rem;
+  }
+}
