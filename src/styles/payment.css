@@ -12,15 +12,17 @@
 }
 
 .payment-secure {
-  margin: 0 0 1.5rem;
-  padding: 0.75rem 1rem;
+  box-sizing: border-box;
+  max-width: 30rem;
+  margin: 0 auto 1.25rem;
+  padding: 0.55rem 0.85rem;
   text-align: center;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--color-principal, #242321);
-  background-color: rgb(184 149 88 / 0.12);
-  border-radius: 10px;
-  border: 1px solid rgb(184 149 88 / 0.25);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--body-color, #756e64);
+  background-color: rgb(184 149 88 / 0.08);
+  border-radius: 8px;
+  border: 1px solid rgb(184 149 88 / 0.18);
 }
 
 .payment-banner {
@@ -45,9 +47,17 @@
 }
 
 .payment-banner--info {
-  color: var(--color-principal, #242321);
-  background-color: #f3ede3;
-  border: 1px solid rgb(184 149 88 / 0.35);
+  box-sizing: border-box;
+  max-width: 30rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--body-color, #756e64);
+  background-color: rgb(243 237 227 / 0.85);
+  border: 1px solid rgb(184 149 88 / 0.22);
+  border-radius: 8px;
 }
 
 .payment-banner--error {

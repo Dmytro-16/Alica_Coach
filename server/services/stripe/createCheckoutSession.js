@@ -1,7 +1,23 @@
 import { getStripe } from "./stripeClient.js";
 import { getSiteUrl, resolvePriceId } from "./checkoutOffers.js";
 
+function buildPaymentReturnUrl(base, checkoutStatus, fromRdv) {
+  const params = new URLSearchParams({ checkout: checkoutStatus });
+  if (fromRdv) {
+    params.set("from", "rdv");
+  }
+  return `${base}/paiement?${params.toString()}`;
+}
+
+function wantsFromRdv(body) {
+  if (body?.fromRdv === true || body?.fromRdv === "true") return true;
+  return String(body?.from ?? "").trim() === "rdv";
+}
+
 export async function createCheckoutSession(req, body) {
+  if (!wantsFromRdv(body)) {
+    return { status: 403, json: { ok: false, error: "rdv_required" } };
+  }
   const offer = String(body?.offer ?? "").trim();
   const resolved = resolvePriceId(offer);
   if (!resolved.ok) {
@@ -9,15 +25,17 @@ export async function createCheckoutSession(req, body) {
   }
 
   const base = getSiteUrl(req);
-  console.log("checkout success_url base:", base);
+
+  const fromRdv = wantsFromRdv(body);
+  console.log("checkout success_url base:", base, "fromRdv:", fromRdv);
   const stripe = getStripe();
 
   try {
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       line_items: [{ price: resolved.priceId, quantity: 1 }],
-      success_url: `${base}/paiement?checkout=success`,
-      cancel_url: `${base}/paiement?checkout=cancel`,
+      success_url: buildPaymentReturnUrl(base, "success", fromRdv),
+      cancel_url: buildPaymentReturnUrl(base, "cancel", fromRdv),
     });
 
     if (!session.url) {

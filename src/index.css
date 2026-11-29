@@ -4,19 +4,37 @@
   box-sizing: border-box;
 }
 
-html,
-body,
-#root {
+html {
   height: 100%;
 }
 
 body {
   margin: 0;
+  min-height: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   font-family: var(--font-texte, "Montserrat", sans-serif);
   font-size: var(--body-font-size, 16px);
   line-height: var(--body-line-height, 1.7);
   color: var(--body-color, #756e64);
   background-color: var(--color-fond, #f8f5ef);
+}
+
+#root {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100%;
+  min-height: 100dvh;
+}
+
+/* Dissuasion légère sur les visuels (glisser-déposer, sélection) — pas un blocage total */
+.app-layout img {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
 }
 
 /* Breakpoints responsive (utilisés dans @media en bas de fichier) */
@@ -50,8 +68,11 @@ body {
 
 .app-layout {
   display: flex;
+  flex: 1;
   flex-direction: column;
+  width: 100%;
   min-height: 100%;
+  min-height: 100dvh;
 }
 
 .app-layout > header {
@@ -80,7 +101,7 @@ body {
 }
 
 .app-layout main {
-  flex: 1;
+  flex: 1 0 auto;
 }
 
 html {
@@ -431,6 +452,7 @@ button.btn-rdv--compact:hover {
   --footer-signature-name-size: 26px;
   --footer-social-icon-size: 18px;
 
+  flex-shrink: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
   align-items: center;
@@ -478,6 +500,15 @@ button.btn-rdv--compact:hover {
   color: var(--footer-text, #e8ddcc);
   text-decoration: none;
   gap: 0.25rem;
+}
+button.footer-link--button {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: inherit;
 }
 
 .footer-link:hover {
@@ -690,7 +721,6 @@ button.btn-rdv--compact:hover {
     align-items: flex-start;
     align-self: center;
     overflow: visible;
-    /* border: solid 2px var(--color-accent, #050505); */
   }
 
   /* 3 lignes COACH masquées en nav mobile (siGnature.jsx inchangé) */

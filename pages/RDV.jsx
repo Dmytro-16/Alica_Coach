@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useCookieConsent } from "../components/CookieConsentProvider";
 import "../src/styles/rdv.css";
 
 const RDV_STEPS = ["rdv.step1", "rdv.step2", "rdv.step3"];
 const rawCalendlyUrl = import.meta.env.VITE_CALENDLY_URL?.trim() ?? "";
 
-/** Couleurs charte Alicia pour le widget Calendly (sans #). */
 function calendlyUrlWithTheme(url) {
   try {
     const parsed = new URL(url);
@@ -61,16 +61,24 @@ function loadCalendlyAssets() {
 export default function RDV() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [ready, setReady] = useState(Boolean(window.Calendly));
+  const { bookingAllowed, openCookiePreferences } = useCookieConsent();
+  const [ready, setReady] = useState(
+    () => bookingAllowed && Boolean(window.Calendly),
+  );
 
   useEffect(() => {
-    if (!calendlyUrl) return;
+    if (!calendlyUrl || !bookingAllowed) {
+      // setReady(false);
+      return;
+    }
     loadCalendlyAssets()
       .then(() => setReady(true))
       .catch(() => setReady(false));
-  }, []);
+  }, [bookingAllowed]);
 
   useEffect(() => {
+    if (!bookingAllowed) return;
+
     function onCalendlyMessage(e) {
       if (e.origin !== "https://calendly.com") return;
       if (e.data?.event === "calendly.event_scheduled") {
@@ -83,7 +91,7 @@ export default function RDV() {
 
     window.addEventListener("message", onCalendlyMessage);
     return () => window.removeEventListener("message", onCalendlyMessage);
-  }, [navigate]);
+  }, [navigate, bookingAllowed]);
 
   const openCalendly = useCallback(() => {
     if (!calendlyUrl || !window.Calendly) return;
@@ -97,19 +105,27 @@ export default function RDV() {
 
       <div className="rdv-columns">
         <div className="rdv-card">
+          <h2 className="rdv-steps-title">{t("rdv.cardTitle")}</h2>
           <p className="rdv-intro">{t("rdv.intro")}</p>
           {calendlyUrl ? (
             <div className="rdv-card-actions">
               <button
                 type="button"
                 className="btn-rdv rdv-trigger"
-                aria-disabled={!ready}
+                aria-disabled={bookingAllowed && !ready}
                 onClick={() => {
+                  if (!bookingAllowed) {
+                    openCookiePreferences();
+                    return;
+                  }
                   if (ready) openCalendly();
                 }}
               >
                 {t("rdv.pickSlot")}
               </button>
+              {/* {!bookingAllowed ? (
+                <p className="rdv-cookie-notice">{t("rdv.cookieNotice")}</p>
+              ) : null}
               <a
                 className="rdv-fallback-link"
                 href={calendlyUrl}
@@ -117,10 +133,18 @@ export default function RDV() {
                 rel="noopener noreferrer"
               >
                 {t("rdv.openNewTab")}
-              </a>
+              </a> */}
+              {/* {!bookingAllowed ? (
+                <button
+                  type="button"
+                  className="rdv-cookie-manage"
+                  onClick={openCookiePreferences}
+                >
+                  {t("rdv.manageCookies")}
+                </button>
+              ) : null} */}
             </div>
           ) : null}
-          <p className="rdv-pay-hint">{t("rdv.payAfterBooking")}</p>
         </div>
 
         <section className="rdv-steps" aria-labelledby="rdv-steps-title">

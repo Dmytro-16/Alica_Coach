@@ -1,8 +1,5 @@
 /* eslint-env node */
-import { validateContactPayload } from "../lib/contact/validateContact.js";
-import { getDbName, getMongoClient } from "../lib/mongo/mongoClient.js";
-
-const COLLECTION = "contact_messages";
+import { handleContactPost } from "../server/services/contact/handleContactPost.js";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -15,28 +12,6 @@ export default async function handler(req, res) {
       ? JSON.parse(req.body || "{}")
       : (req.body ?? {});
 
-  const validated = validateContactPayload(body);
-  if (!validated.ok) {
-    res.status(400).json({ ok: false, error: validated.error });
-    return;
-  }
-
-  try {
-    const client = await getMongoClient();
-    const doc = {
-      ...validated.data,
-      source: "contact_form",
-      createdAt: new Date(),
-    };
-
-    const result = await client
-      .db(getDbName())
-      .collection(COLLECTION)
-      .insertOne(doc);
-
-    res.status(201).json({ ok: true, id: result.insertedId.toString() });
-  } catch (err) {
-    console.error("contact_insert_error", err.message);
-    res.status(500).json({ ok: false, error: "server_error" });
-  }
+  const result = await handleContactPost(body);
+  res.status(result.status).json(result.json);
 }

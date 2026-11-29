@@ -18,16 +18,18 @@
   "common": {
     "contactMe": "Me contacter",
     "backHome": "Retour à l'accueil",
-    "seePaymentPage": "Paiement",
     "seePrivacyPage": "Politique de confidentialité"
   },
   "footer": {
     "copyright": "© 2026 Alicia Semenchuk",
     "legalNotice": "Mentions légales",
     "privacy": "Confidentialité",
+    "cgv": "CGV",
+    "cookies": "Cookies",
+    "cgu": "CGU",
+    "mediation": "Médiation",
     "testimonials": "Témoignages",
     "faq": "FAQ",
-    "payment": "Paiement",
     "pillarBody": "Corps",
     "pillarBodyHint": "mouvement & énergie",
     "pillarMind": "Esprit",
@@ -35,26 +37,61 @@
     "pillarBalance": "Equilibre",
     "pillarBalanceHint": "rythme & harmonie",
     "pillarConfidence": "Confiance",
-    "pillarConfidenceHint": "ancrage & assurance"
+    "pillarConfidenceHint": "ancrage & assurance",
+    "manageCookies": "Gérer mes cookies"
+  },
+  "cookieBanner": {
+    "dialogAria": "Choix concernant les cookies",
+    "message": "Nous utilisons des cookies pour la langue et, si vous l'acceptez, le calendrier de réservation sur le site.",
+    "learnMore": "En savoir plus",
+    "acceptAll": "Tout accepter",
+    "rejectAll": "Tout refuser",
+    "bookingOptIn": "Calendrier de réservation sur le site (Calendly)",
+    "save": "Enregistrer",
+    "close": "Fermer"
   },
   "rdv": {
     "cta": "Prendre rendez-vous",
     "ctaShort": "RDV",
     "title": "Prendre rendez-vous",
     "lead": "Réservez votre séance en visio en quelques minutes.",
-    "intro": "Choisissez un créneau en ligne (durée et modalités indiquées sur Calendly). Annulation gratuite jusqu’à 24 h avant le rendez-vous. Fuseau horaire : Europe/Paris.",
+    "cardTitle": "Choisissez un créneau en ligne",
+    "intro": "(durée et modalités indiquées sur Calendly). Annulation gratuite jusqu’à 24 h avant le rendez-vous. Fuseau horaire : Europe/Paris.",
     "stepsTitle": "Comment ça se passe",
     "step1": "Vous choisissez la date et l’heure qui vous conviennent.",
     "step2": "Vous recevez un e-mail de confirmation avec le lien Zoom.",
     "step3": "Nous nous retrouvons en ligne, dans un cadre bienveillant.",
     "pickSlot": "Choisir un créneau",
     "openNewTab": "Ouvrir le calendrier dans un nouvel onglet",
+    "cookieNotice": "Le créneau s’affiche sur le site après acceptation des cookies « Réservation » (Calendly). Sans ce choix, utilisez le lien ci-dessous.",
+    "manageCookies": "Gérer mes cookies",
     "helpQuestion": "Une question avant de réserver ?"
   },
   "temoignages": {
     "title": "Des parcours, des voix",
     "intro": "Découvrez les retours de personnes accompagnées en coaching sportif, yoga ou de vie. Votre témoignage, avec votre accord, pourra enrichir cette page.",
-    "shareCta": "Partagez votre expérience"
+    "shareCta": "Laisser un témoignage",
+    "submitIntro": "Votre message apparaîtra sur la page Témoignages après envoi.",
+    "backToList": "Retour aux témoignages",
+    "formTitle": "Laisser un témoignage",
+    "author": "Votre prénom ou initiales",
+    "authorPh": "Ex. Dimitri S.",
+    "email": "Votre adresse e-mail",
+    "emailPh": "votre@email.com",
+    "consentPublish": "J'autorise la publication de ce témoignage sur le site (voir",
+    "privacyLink": "politique de confidentialité",
+    "text": "Votre message",
+    "stars": "Note",
+    "starsCount": "{{count}} sur 5",
+    "submit": "Envoyer",
+    "sending": "Envoi…",
+    "success": "Merci ! Votre témoignage est en ligne.",
+    "error": "Envoi impossible. Réessayez plus tard.",
+    "errorTooShort": "Le message doit faire au moins 10 caractères.",
+    "errorAuthor": "Indiquez un prénom ou des initiales (1 à 80 caractères).",
+    "errorNetwork": "Serveur injoignable. Lancez npm run dev:api et réessayez.",
+    "errorOffline": "API non joignable : lance npm run dev:api (port 3001), redémarre-le après chaque modif, puis réessaie.",
+    "empty": "Aucun témoignage publié pour le moment."
   },
   "contact": {
     "title": "Contactez-moi",
@@ -155,13 +192,37 @@
     },
     "pricing": {
       "title": "Tarifs",
-      "intro": "Réservez un premier échange ou une séance via la page Rendez-vous. Les tarifs ci-dessous sont indicatifs et seront confirmés avant toute prestation.",
+      "intro": "Choisissez votre univers, réservez un créneau puis réglez en ligne si vous le souhaitez. Les montants ci-dessous sont indicatifs et confirmés avant toute prestation.",
+      "sectionSessions": "Séances individuelles",
+      "sectionPack": "Formule pack",
+      "sectionCustom": "Sur mesure",
+      "badgeSport": "Sport",
+      "badgeYoga": "Yoga",
+      "badgeCustom": "Devis",
+      "sessionPrice": "80 €",
+      "sessionDuration": "60 min · présentiel ou visio",
+      "sessionMeta": "60 min · 80 € · présentiel ou visio",
+      "packMeta": "4 × 60 min · 300 €",
+      "customMeta": "Sur devis",
+      "scrollHint": "Faites défiler pour voir toutes les offres →",
+      "offersAria": "Offres et tarifs",
+      "badgePack": "Pack",
+      "sportTitle": "Coaching sportif",
+      "sportText": "Renforcement, mobilité, reprise d’activité — programme adapté à vos objectifs.",
+      "yogaTitle": "Yoga & bien-être",
+      "yogaText": "Postures, respiration, ancrage — séance douce ou dynamique selon votre niveau.",
+      "packPrice": "300 €",
+      "packDuration": "4 × 60 min",
+      "ctaBook": "Réserver",
+      "ctaPay": "Payer la séance",
+      "ctaPayPack": "Payer le pack",
+      "ctaQuote": "Demander un devis",
       "offer1Title": "Séance individuelle",
       "offer1Text": "60 min · 80 € · Coaching sportif, yoga ou de vie — présentiel ou visio",
       "offer2Title": "Pack 4 séances",
-      "offer2Text": "4 × 60 min · 300 € · Suivi personnalisé sur un mois (à définir ensemble)",
+      "offer2Text": "Suivi personnalisé sur un mois — sport, yoga ou mix (à définir ensemble).",
       "offer3Title": "Entreprise & ateliers",
-      "offer3Text": "Sur devis · Ateliers bien-être, team building mouvement / yoga — demi-journée ou journée",
+      "offer3Text": "Ateliers bien-être, team building mouvement / yoga — demi-journée ou journée. Tarif établi sur devis.",
       "disclaimer": "Les tarifs et conditions définitives seront confirmés avant toute prestation."
     },
     "faq": {
@@ -195,7 +256,7 @@
       "controllerTitle": "Responsable du traitement",
       "controllerText": "Alicia Semenchuk —",
       "dataTitle": "Données collectées",
-      "dataText": "Formulaire contact (nom, prénom, email, téléphone, message) ; prise de rendez-vous (Calendly) ; formulaire témoignages (Tally) ; [cookies — à compléter quand le bandeau sera en place].",
+      "dataText": "Formulaire contact (nom, prénom, email, téléphone, message) ; prise de rendez-vous (Calendly) ; formulaire témoignages sur le site (/temoignages/submit) ; cookies (bandeau de consentement).",
       "purposeTitle": "Finalités",
       "purposeText": "Répondre aux demandes ; gestion des rendez-vous ; publication de témoignages avec consentement.",
       "legalTitle": "Base légale / durée de conservation",
@@ -203,7 +264,26 @@
       "rightsTitle": "Vos droits (RGPD)",
       "rightsText": "Accès, rectification, suppression, opposition —",
       "processorsTitle": "Sous-traitants",
-      "processorsText": "Calendly, Tally, [hébergeur], [Stripe — si paiement en ligne plus tard]."
+      "processorsText": "Calendly (réservation), Stripe (paiement), Resend (notifications contact), hébergeur du site (ex. Vercel)."
+    },
+    "cgvB2c": {
+      "title": "Conditions générales de vente — Particuliers"
+    },
+    "cgvB2b": {
+      "title": "Conditions générales de vente — Professionnels"
+    },
+    "cgv": {
+      "title": "Conditions générales de vente",
+      "intro": "Deux jeux de conditions : prestations pour les particuliers et pour les clients professionnels."
+    },
+    "cookies": {
+      "title": "Politique cookies et traceurs"
+    },
+    "cgu": {
+      "title": "Conditions générales d'utilisation"
+    },
+    "mediation": {
+      "title": "Médiation de la consommation"
     },
     "payment": {
       "title": "Paiement",
@@ -212,6 +292,7 @@
       "afterRdv": "Votre créneau est réservé. Merci de régler la séance pour confirmer votre rendez-vous.",
       "successMessage": "Paiement reçu — merci. Un reçu vous est envoyé par email. Alicia vous confirmera les détails de la séance.",
       "cancelMessage": "Paiement annulé. Vous pouvez réessayer quand vous le souhaitez.",
+      "cancelMessageRdv": "Paiement non finalisé. Votre créneau reste réservé : choisissez une offre ci-dessous pour régler en ligne, ou contactez Alicia en cas de difficulté.",
       "errorMessage": "Impossible d’ouvrir le paiement. Réessayez dans un instant ou contactez-nous.",
       "payCta": "Payer en ligne",
       "payLoading": "Redirection…",

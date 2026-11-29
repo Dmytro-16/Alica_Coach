@@ -17,7 +17,7 @@ export default function FAQ() {
       <h2>{t("pages.faq.q3")}</h2>
       <p>
         {t("pages.faq.a3Prefix")}{" "}
-        <Link to="/paiement">{t("common.seePaymentPage")}</Link>.
+        <Link to="/rdv">{t("pages.accomplishments.seeRdv")}</Link>.
       </p>
 
       <h2>{t("pages.faq.q4")}</h2>

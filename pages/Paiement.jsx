@@ -1,4 +1,5 @@
-import { Link, useSearchParams } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import "../src/styles/payment.css";
@@ -16,11 +17,11 @@ const CHECKOUT_OFFERS = [
   },
 ];
 
-async function startCheckout(offer) {
+async function startCheckout(offer, fromRdv) {
   const res = await fetch("/api/checkout", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ offer }),
+    body: JSON.stringify({ offer, fromRdv: fromRdv || undefined }),
   });
   const data = await res.json();
   if (!res.ok || !data.url) {
@@ -31,6 +32,7 @@ async function startCheckout(offer) {
 
 export default function Paiement() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [params] = useSearchParams();
   const fromRdv = params.get("from") === "rdv";
   const checkout = params.get("checkout");
@@ -38,17 +40,24 @@ export default function Paiement() {
   const [error, setError] = useState(false);
 
   const paymentDone = checkout === "success";
+  const allowed = fromRdv || checkout === "success" || checkout === "cancel";
+
+  useEffect(() => {
+    if (!allowed) navigate("/rdv", { replace: true });
+  }, [allowed, navigate]);
 
   async function handlePay(offer) {
     setError(false);
     setLoading(offer);
     try {
-      await startCheckout(offer);
+      await startCheckout(offer, fromRdv);
     } catch {
       setError(true);
       setLoading(null);
     }
   }
+
+  if (!allowed) return null;
 
   return (
     <article
@@ -64,7 +73,11 @@ export default function Paiement() {
       )}
       {checkout === "cancel" && (
         <div className="payment-banner payment-banner--cancel" role="status">
-          {t("pages.payment.cancelMessage")}
+          {t(
+            fromRdv
+              ? "pages.payment.cancelMessageRdv"
+              : "pages.payment.cancelMessage",
+          )}
         </div>
       )}
       {fromRdv && !checkout && (
@@ -85,23 +98,29 @@ export default function Paiement() {
         </p>
       )}
 
-      <p className="payment-secure">{t("pages.payment.p2")}</p>
+      {!paymentDone && (
+        <p className="payment-secure">{t("pages.payment.p2")}</p>
+      )}
 
       <ul className="payment-grid" aria-label={t("pages.payment.offersAria")}>
         {CHECKOUT_OFFERS.map(({ id, titleKey, textKey }) => (
           <li key={id} className="payment-card">
             <h2 className="payment-card-title">{t(titleKey)}</h2>
             <p className="payment-card-text">{t(textKey)}</p>
-            <button
-              type="button"
-              className="btn-rdv payment-pay-btn"
-              disabled={loading !== null}
-              onClick={() => handlePay(id)}
-            >
-              {loading === id
-                ? t("pages.payment.payLoading")
-                : t("pages.payment.payCta")}
-            </button>
+            {!paymentDone && (
+              <button
+                type="button"
+                className="btn-rdv payment-pay-btn"
+                disabled={loading !== null}
+                onClick={() => handlePay(id)}
+              >
+                {loading === id
+                  ? t("pages.payment.payLoading")
+                  : id === "pack"
+                    ? t("pages.pricing.ctaPayPack")
+                    : t("pages.pricing.ctaPay")}
+              </button>
+            )}
           </li>
         ))}
         <li className="payment-card payment-card--contact">

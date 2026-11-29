@@ -12,6 +12,10 @@ Dépôt GitHub : [siteWeb_Alicia_Coach](https://github.com/Dmytro-16/siteWeb_Ali
 | [React 19](https://react.dev/) | Interface utilisateur |
 | [React Router 7](https://reactrouter.com/) | Routes et liens internes |
 | [i18next](https://www.i18next.com/) + [react-i18next](https://react.i18next.com/) | Traductions FR / EN / RU |
+| [Express](https://expressjs.com/) | API locale (`server/dev-api.mjs`) et fonctions serverless (`api/`) |
+| [MongoDB Atlas](https://www.mongodb.com/atlas) | Contact, témoignages |
+| [Stripe Checkout](https://stripe.com/docs/payments/checkout) | Paiement en ligne (après RDV) |
+| [Resend](https://resend.com/) | Notification e-mail des messages contact |
 | ESLint | Qualité du code (`npm run lint`) |
 
 ## Prérequis
@@ -31,12 +35,13 @@ npm install
 ## Variables d’environnement
 
 1. Copier `.env.example` vers `.env` à la racine du projet.
-2. Renseigner les variables préfixées par `VITE_` (exposées au front via `import.meta.env`).
+2. Renseigner les variables selon leur rôle (voir `.env.example` pour la liste commentée).
 
-| Variable | Description |
-|----------|-------------|
-| `VITE_CALENDLY_URL` | Lien public Calendly (page RDV `/rdv`, popup widget) |
-| `VITE_TALLY_URL` | Lien public du formulaire Tally (bouton « Partagez votre expérience » sur `/temoignages`) |
+| Préfixe | Où | Exemples |
+|---------|-----|----------|
+| `VITE_` | Front (navigateur) | `VITE_CALENDLY_URL` |
+| `SITE_` | Front (preview) | `SITE_PASSWORD` |
+| Sans préfixe | Serveur uniquement | `MONGODB_URI`, `STRIPE_*`, `RESEND_*`, `CONTACT_NOTIFY_*`, `SITE_URL` |
 
 Le fichier `.env` est **local** et ne doit **pas** être commité (voir `.gitignore`).
 
@@ -44,7 +49,8 @@ Le fichier `.env` est **local** et ne doit **pas** être commité (voir `.gitign
 
 | Commande | Action |
 |----------|--------|
-| `npm run dev` | Serveur de développement (URL affichée dans le terminal, souvent `http://localhost:5173`) |
+| `npm run dev` | Front Vite (souvent `http://localhost:5173`) — proxy `/api` → port **3001** |
+| `npm run dev:api` | API Express locale (`CONTACT_API_PORT`, défaut **3001**) — **à lancer en parallèle** pour contact, témoignages, Stripe |
 | `npm run build` | Build de production dans `dist/` |
 | `npm run preview` | Prévisualisation du build local |
 | `npm run lint` | Analyse ESLint |
@@ -53,29 +59,34 @@ Le fichier `.env` est **local** et ne doit **pas** être commité (voir `.gitign
 
 ```
 alicia_coach/
-├── index.html          # Point d’entrée HTML
-├── public/             # Fichiers servis tels quels (ex. charte couleurs)
-├── images/             # Assets statiques référencés par index.html (favicon, etc.)
-├── data/               # Données statiques (ex. témoignages.json)
+├── api/                  # Handlers Vercel (prod) : contact, checkout, témoignages…
+├── server/
+│   ├── dev-api.mjs       # API Express en local
+│   └── services/         # Logique métier (contact, stripe, témoignages, email…)
+├── index.html
+├── public/
+├── data/                 # Données front (ex. serviceImages, approachVideos)
 ├── src/
-│   ├── main.jsx        # Montage React + import i18n
-│   ├── i18n.js         # Config i18next, langues, localStorage
-│   ├── locales/        # fr.json, en.json, ru.json
-│   ├── App.jsx         # Layout, routes, header / footer
-│   ├── index.css       # Styles globaux
-│   └── styles/         # CSS par page (contact, rdv, témoignages, tarifs…)
-├── components/         # NavBar, Footer, signature, LocaleButton, RDV…
-└── pages/              # Une page par route
+│   ├── locales/          # fr.json, en.json, ru.json
+│   ├── cookies/          # Consentement cookies
+│   └── styles/
+├── components/
+├── pages/
+└── vercel.json           # Rewrites SPA
 ```
-
-La charte visuelle et certains libellés de référence sont dans `public/color/text.json`.
 
 ## Internationalisation (i18n)
 
 - Langues : **fr** (défaut), **en**, **ru**.
-- Choix de langue : sélecteur dans la **navbar** (`LocaleButton`), persistance dans `localStorage` (`alicia_coach_lang`).
-- Textes des pages : clés dans `src/locales/*.json`, composants via `useTranslation()` et `t(...)`.
-- Témoignages affichés : contenu manuel dans `data/temoignages.json` (FR pour l’instant).
+- Choix de langue : sélecteur dans la **navbar**, persistance `localStorage` (`alicia_coach_lang`).
+- Témoignages affichés : **`GET /api/testimonials`** (MongoDB, `published: true`). Collecte : **`/temoignages/submit`**.
+
+## Parcours paiement
+
+1. **Tarifs** → **RDV** (Calendly) → redirection **`/paiement?from=rdv`**
+2. Stripe Checkout → retour **`/paiement?checkout=success|cancel&from=rdv`**
+3. **`/paiement` sans RDV** : redirection vers **`/rdv`** (pas de lien dans le footer)
+4. **`POST /api/checkout`** refuse la session sans **`fromRdv`**
 
 ## Pages et routes
 
@@ -85,21 +96,18 @@ La charte visuelle et certains libellés de référence sont dans `public/color/
 | `/a-propos` | À propos |
 | `/accomplishments` | Accompagnements |
 | `/mon-parcours` | Mon parcours |
-| `/tarifs` | Tarifs (3 cartes offres) |
+| `/tarifs` | Tarifs |
 | `/temoignages` | Témoignages |
+| `/temoignages/submit` | Déposer un témoignage |
 | `/contact` | Contact |
 | `/rdv` | Prise de rendez-vous (Calendly) |
-| `/mentions-legales` | Mentions légales |
-| `/politique-de-confidentialite` | Politique de confidentialité |
-| `/faq` | FAQ |
-| `/paiement` | Paiement |
+| `/paiement` | Paiement (**après RDV** ou retour Stripe) |
+| `/mentions-legales`, `/politique-de-confidentialite`, `/cgv`, `/cgu`, `/politique-cookies`, `/mediation`, `/faq` | Pages légales / FAQ |
 | `*` | Page 404 |
 
-## Déploiement
+## Déploiement (Vercel)
 
-Après `npm run build`, héberger le contenu du dossier **`dist/`** sur un hébergeur statique (Netlify, Vercel, GitHub Pages avec action dédiée, etc.). Configurer les **redirects SPA** : toutes les routes doivent renvoyer vers `index.html` pour que React Router fonctionne en production.
-
-Définir sur l’hébergeur les variables `VITE_*` au moment du build (ou via fichier d’env de la plateforme).
+Après `npm run build`, le projet est prévu pour **Vercel** (`api/` + `vercel.json`). Configurer sur Vercel les variables serveur : `MONGODB_*`, `STRIPE_*`, `RESEND_*`, `CONTACT_NOTIFY_*`, `SITE_URL`, etc.
 
 ## Licence
 
