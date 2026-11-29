@@ -30,7 +30,7 @@
   scroll-behavior: smooth;
   scrollbar-width: thin;
   scrollbar-color: rgb(184 149 88 / 0.45) transparent;
-  touch-action: pan-x pinch-zoom;
+  touch-action: pan-x pan-y pinch-zoom;
 }
 
 .pricing-scroll:focus-visible {
