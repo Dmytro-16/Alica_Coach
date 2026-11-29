@@ -447,7 +447,7 @@
     scroll-behavior: smooth;
     scrollbar-width: thin;
     scrollbar-color: rgb(184 149 88 / 0.45) transparent;
-    touch-action: pan-x pinch-zoom;
+    touch-action: pan-x pan-y pinch-zoom;
   }
 
   .home-services-grid-scroll:focus-visible {
@@ -552,6 +552,8 @@
   aspect-ratio: 9 / 16;
   object-fit: cover;
   background-color: #0d0d0c;
+  /* Ne pas capturer le tactile : le scroll vertical de la page passe au parent */
+  pointer-events: none;
 }
 
 .home-approach-pillar-icon {
@@ -624,7 +626,7 @@
     scroll-behavior: smooth;
     scrollbar-width: thin;
     scrollbar-color: rgb(184 149 88 / 0.45) transparent;
-    touch-action: pan-x pinch-zoom;
+    touch-action: pan-x pan-y pinch-zoom;
   }
 
   .home-approach-pillars-scroll:focus-visible {
@@ -750,7 +752,7 @@
     scroll-behavior: smooth;
     scrollbar-width: thin;
     scrollbar-color: rgb(184 149 88 / 0.45) transparent;
-    touch-action: pan-x pinch-zoom;
+    touch-action: pan-x pan-y pinch-zoom;
   }
 
   .home-testimonials-grid-scroll:focus-visible {
